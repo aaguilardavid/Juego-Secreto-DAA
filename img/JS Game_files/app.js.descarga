@@ -1,0 +1,35 @@
+//let titulo = document.querySelector('h1');
+//titulo.innerHTML = 'Hora del desafío';
+
+//let parrafo =document.querySelector('p');
+//parrafo.innerHTML = 'Inidica un número del 1 al 10'
+
+let numeroSecreto = GenerarNumSecreto();
+
+
+
+function asignarTextoElemento(elemento,texto){
+let elementoHTML = document.querySelector(elemento);
+elementoHTML.innerHTML = texto;
+}
+
+function  VerificarIntento(){
+    let numUsuario = parseInt(document.getElementById('valorUsuario').value);
+    //alert('click desde el botón');
+    /*console.log(typeof(numUsuario)); 
+    console.log(numeroSecreto);
+    console.log(numUsuario);
+    console.log(typeof(numeroSecreto));*/
+    console.log(numUsuario===numeroSecreto);
+    if (numUsuario===numUsuario){
+        asignarTextoElemento('p','Acertaste el número secreto')
+    }
+    return;
+}
+
+function GenerarNumSecreto(){
+    return Math.floor(Math.random()*10)+1;
+}
+
+asignarTextoElemento('h1','Juego del Número Secreto');
+asignarTextoElemento('p','Indica un Número del 1 al 10');
